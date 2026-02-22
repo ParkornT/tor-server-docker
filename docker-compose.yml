@@ -1,0 +1,22 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    volumes:
+      - tor_data:/var/lib/tor/my_website:ro
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  tor:
+    build: ./tor
+    network_mode: service:nginx
+    volumes:
+      - tor_data:/var/lib/tor/my_website
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
+volumes:
+  tor_data:
